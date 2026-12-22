@@ -33,5 +33,8 @@ namespace CineVerse.EntityLayer.Entities
         public bool MovieStatus { get; set; }
         public DateTime MovieCreatedDate { get; set; }
 
+        public int? GenreId { get; set; }
+        public Genre Genre { get; set; }
+
     }
 }

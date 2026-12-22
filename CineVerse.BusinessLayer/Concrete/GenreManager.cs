@@ -2,15 +2,18 @@
 using CineVerse.BusinessLayer.Abstract;
 using CineVerse.DataAccessLayer.Abstract;
 using CineVerse.EntityLayer.Entities;
+using FluentValidation;
 
 namespace CineVerse.BusinessLayer.Concrete
 {
     public class GenreManager : IGenreService
     {
         private readonly IGenreDal _genreDal;
-        public GenreManager(IGenreDal genreDal)
+        private readonly IValidator<Genre> _validator;
+        public GenreManager(IGenreDal genreDal, IValidator<Genre> validator)
         {
             _genreDal = genreDal;
+            _validator = validator;
         }
 
         public void TDelete(Genre entity)
@@ -30,6 +33,7 @@ namespace CineVerse.BusinessLayer.Concrete
 
         public void TInsert(Genre entity)
         {
+            _validator.ValidateAndThrow(entity);
             _genreDal.Insert(entity);
         }
 
